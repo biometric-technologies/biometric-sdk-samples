@@ -14,7 +14,7 @@ android {
 
     defaultConfig {
         applicationId = "net.iriscan.samples.android"
-        minSdk = 23 // as the SDK
+        minSdk = 24 // as the SDK
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"

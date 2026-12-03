@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- The face models are downloaded on first use (SdkSetup.kt) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application android:label="Biometric SDK samples">
         <activity
             android:name=".MainActivity"

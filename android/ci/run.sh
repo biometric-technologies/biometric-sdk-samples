@@ -26,6 +26,8 @@ sdk/gradlew -p android connectedAndroidTest || status=$?
 adb logcat -d > results/android-logcat.txt || true
 adb logcat -b main -d -v raw -s SamplesCheck:I | grep -v '^--------- ' > results/android.md || true
 if [ -s results/android.md ]; then
+  # The page size the native libraries ran with: 16384 on the 16 KB emulator
+  echo "Emulator: API $(adb shell getprop ro.build.version.sdk | tr -d '\r'), page size $(adb shell getconf PAGE_SIZE | tr -d '\r') bytes" >> results/android.md
   cat results/android.md
 else
   rm -f results/android.md
