@@ -258,7 +258,9 @@ jobs:
           arch: x86_64
           target: ${{ steps.emu.outputs.target }}
           disable-animations: true
-          script: mkdir -p results && bash android/ci/run.sh 2>&1 | tee results/android.log
+          # The runner runs this line with sh, where a pipe takes tee's exit status; pipefail in bash
+          # keeps a failed check failed (a build that did not compile used to end the job green)
+          script: bash -o pipefail -c 'mkdir -p results && bash android/ci/run.sh 2>&1 | tee results/android.log'
       - name: Summary
         if: always()
         run: |
