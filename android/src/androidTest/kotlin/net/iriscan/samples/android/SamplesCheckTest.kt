@@ -41,6 +41,8 @@ class SamplesCheckTest {
         val samples = readSamples(assets)
         val failures = ArrayList<String>()
         val rows = ArrayList<String>()
+        // Face distances of every pair, in the results so that runtimes can be compared pair by pair
+        val faceDistances = ArrayList<String>()
 
         for (modality in listOf("iris", "face")) {
             val ofModality = samples.filter { it.modality == modality }
@@ -70,6 +72,7 @@ class SamplesCheckTest {
                     if (matches) "match" else "no match", if (samePerson) "same person" else "different people",
                 )
                 println(line) // in logcat under the tag System.out
+                if (modality == "face") faceDistances += String.format(Locale.ROOT, "%s / %s %.4f", ofModality[i].id, ofModality[j].id, score)
                 compared++
                 if (matches == samePerson) asExpected++ else failures += line
             }
@@ -102,7 +105,10 @@ class SamplesCheckTest {
         ) + rows + listOf(
             " ",
             if (failures.isEmpty()) "Failures: none" else "Failures:",
-        ) + failures.map { "- $it" }
+        ) + failures.map { "- $it" } + (
+            if (faceDistances.isEmpty()) emptyList()
+            else listOf(" ", "Face distances:") + faceDistances.map { "- $it" }
+        )
         table.forEach { Log.i(TAG, it) }
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
